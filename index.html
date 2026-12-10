@@ -1,112 +1,873 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#70283f">
-<title>For Himani — 19 & Loved ♡</title>
-<style>
-:root{--wine:#70283f;--wine2:#913f5a;--rose:#d77e91;--pink:#f8dfe3;--blush:#fff0f1;--cream:#fffaf5;--ink:#482b35;--gold:#d7ad6d;--muted:#987780;--paper:#fff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}button,input,textarea{font:inherit}button{cursor:pointer}a{color:inherit}
-.cover{min-height:100svh;display:grid;place-items:center;padding:34px 18px;text-align:center;position:relative;overflow:hidden;background:radial-gradient(circle at 15% 20%,#f9e8e5,transparent 28%),radial-gradient(circle at 85% 80%,#f2cbd3,transparent 30%),linear-gradient(135deg,#fff9f2,#f7e2e3)}
-.cover:before,.cover:after{content:"♡";position:absolute;color:#d99aa7;font-size:clamp(110px,24vw,240px);opacity:.18;pointer-events:none}.cover:before{top:-20px;left:4%;transform:rotate(-18deg)}.cover:after{bottom:-45px;right:4%;transform:rotate(16deg)}
-.cover-inner{max-width:760px;position:relative;z-index:1;animation:rise 1s ease both}.eyebrow,.section-tag{font:600 10px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--wine2)}
-h1{font-size:clamp(54px,12vw,112px);line-height:.92;margin:22px 0;color:var(--wine);font-weight:normal}h1 span{display:block;font-style:italic;color:#bd657d;font-size:.65em;margin-top:14px}.cover p{font-size:clamp(17px,3vw,21px);line-height:1.8;max-width:600px;margin:26px auto}.tiny{font:11px Arial,sans-serif;color:#926b75;margin-top:20px}
-.pill{border:0;border-radius:999px;background:var(--wine);color:white;padding:14px 24px;box-shadow:0 8px 24px #70283f30;transition:.25s}.pill:hover{transform:translateY(-3px);background:#8a3652}.pill.light{background:white;color:var(--wine)}.pill.outline{background:transparent;border:1px solid #d9a4b0;color:var(--wine);box-shadow:none}
-.topbar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px clamp(14px,4vw,42px);background:#fffaf5eF;backdrop-filter:blur(12px);border-bottom:1px solid #f1dfe1}.brand{font-style:italic;color:var(--wine);font-size:19px}.nav{display:flex;gap:18px;align-items:center;font:11px Arial,sans-serif;color:#815965}.nav a{text-decoration:none}.nav a:hover{color:var(--wine)}.audio-btn{border:1px solid #e5c5cd;border-radius:99px;padding:9px 13px;background:#fff;color:var(--wine);font:11px Arial,sans-serif;white-space:nowrap}
-main{display:none}main.show{display:block}.section{padding:76px 20px;max-width:1120px;margin:auto;scroll-margin-top:70px}.section-tag{text-align:center;color:#b16b7c}h2{font-size:clamp(32px,6vw,54px);font-weight:normal;text-align:center;color:var(--wine);margin:12px 0 18px}.intro{max-width:720px;text-align:center;margin:0 auto;font-size:18px;line-height:1.85}.divider{width:72px;height:1px;background:var(--gold);margin:25px auto}
-.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:38px;align-items:start}.photo-card{margin:0;background:white;padding:10px 10px 15px;box-shadow:0 12px 32px #5c283015;border-radius:8px;transform:rotate(-.7deg);transition:transform .35s,box-shadow .35s}.photo-card:nth-child(3n+2){transform:rotate(1deg);margin-top:28px}.photo-card:hover{transform:translateY(-5px) rotate(0);box-shadow:0 18px 40px #5c28302a}.photo-card img{width:100%;height:clamp(210px,29vw,340px);object-fit:cover;border-radius:4px;display:block}.photo-card figcaption,.video-card figcaption{text-align:center;font-style:italic;margin-top:11px;color:#805260;font-size:14px}
-.video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}.video-card{margin:0;background:#fff;padding:10px;border:1px solid #f0dce0;border-radius:15px;box-shadow:0 10px 28px #70283f0b}.video-card video{width:100%;max-height:420px;aspect-ratio:9/16;object-fit:contain;background:#24141a;border-radius:9px;display:block}
-.letter-wrap{max-width:850px;margin:35px auto 0;background:linear-gradient(145deg,#fff,#fff5f5);border:1px solid #f0d5d9;border-radius:26px;padding:clamp(24px,5vw,52px);box-shadow:0 16px 45px #70283f0d;position:relative}.letter-wrap:before{content:'♡';position:absolute;right:25px;top:10px;color:#e9c4cc;font-size:45px}.letter p{font-size:clamp(16px,2vw,18px);line-height:1.95;margin:0 0 15px}.letter .sign{font-style:italic;color:var(--wine);font-size:22px;margin-top:25px}.edit-row{display:flex;justify-content:center;margin-top:18px}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}.memory{background:#fff;border:1px solid #edcbd3;border-radius:16px;padding:19px;text-align:left;min-height:145px;box-shadow:0 8px 22px #70283f08;transition:.25s;position:relative;overflow:hidden;color:var(--ink)}.memory:hover{transform:translateY(-4px);box-shadow:0 12px 25px #70283f15}.memory:focus-visible,.pill:focus-visible,.audio-btn:focus-visible{outline:3px solid #c47b8c;outline-offset:4px}.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.num{font:10px Arial,sans-serif;letter-spacing:.15em;color:#bd7184}.card-emoji{font-size:25px;transition:transform .3s}.memory:hover .card-emoji{transform:rotate(-14deg) scale(1.15)}.memory h3{font-size:20px;font-weight:normal;color:var(--wine);margin:10px 0}.hint{font:11px Arial,sans-serif;color:#a17b83}.memory-body{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s ease,opacity .3s ease}.memory-body>div{overflow:hidden}.memory.open .memory-body{grid-template-rows:1fr;opacity:1}.memory.open{background:linear-gradient(145deg,#fff,#fff1f3);border-color:#d99aa7}.memory.open .card-emoji{transform:rotate(12deg) scale(1.15)}.memory p{font-size:15px;line-height:1.75;margin:12px 0 2px}
-.surprise-panel{max-width:850px;margin:35px auto 0;padding:clamp(24px,5vw,48px);border-radius:28px;background:linear-gradient(145deg,#70283f,#9b4d63);color:#fff;text-align:center;box-shadow:0 18px 44px #70283f25}.surprise-panel h2{color:#fff}.surprise-panel p{font-size:18px;line-height:1.85;max-width:650px;margin:0 auto 22px}.gift{font-size:62px;display:inline-block;filter:drop-shadow(0 8px 12px #35121c45);animation:bob 2s ease-in-out infinite}.hidden-wish{display:none;margin:22px auto 0!important;padding:20px;border:1px solid #ffffff55;border-radius:18px;background:#ffffff12;font-style:italic}.hidden-wish.show{display:block;animation:rise .5s ease both}
-.editor{display:none;max-width:780px;margin:25px auto 0;padding:22px;background:#fff;border:1px solid #edcbd3;border-radius:18px}.editor.show{display:block}.editor label{display:block;font:12px Arial,sans-serif;color:#805260;margin:12px 0 6px}.editor input,.editor textarea{width:100%;border:1px solid #e8cbd2;border-radius:10px;padding:12px;background:#fffaf9;color:var(--ink)}.editor textarea{min-height:90px;resize:vertical}.editor-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.editor small{color:var(--muted);line-height:1.5}
-footer{text-align:center;padding:32px 18px;font:11px Arial,sans-serif;color:#997782}.heart{display:inline-block;animation:pulse 1.2s infinite}@keyframes pulse{50%{transform:scale(1.22)}}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@keyframes pulse{50%{transform:scale(1.2)}}@keyframes bob{50%{transform:translateY(-8px) rotate(3deg)}}
-.float-heart{position:fixed;z-index:99;pointer-events:none;font-size:20px;animation:floatUp 1.5s ease-out forwards}@keyframes floatUp{0%{opacity:0;transform:translateY(10px) scale(.5)}15%{opacity:1}100%{opacity:0;transform:translateY(-115px) scale(1.5) rotate(18deg)}}.confetti{position:fixed;z-index:100;top:-14px;pointer-events:none;animation:confettiFall 2.8s ease-in forwards}@keyframes confettiFall{to{transform:translate3d(var(--drift),105vh,0) rotate(760deg);opacity:.85}}
-@media(max-width:800px){.nav{gap:10px}.nav a{display:none}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.topbar{padding:11px 13px}.brand{font-size:17px}.section{padding:58px 16px}.gallery,.video-grid,.cards{grid-template-columns:1fr}.photo-card:nth-child(3n+2){margin-top:0}.photo-card img{height:auto;max-height:520px;object-fit:contain;background:#f8ecee}.video-card video{max-height:560px}.intro{font-size:16px}.letter-wrap{border-radius:19px}.memory{min-height:120px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-</style>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      <meta name="theme-color" content="#70283f">
+      <title>For Himani — 19 & Loved ♡</title>
+      <style>
+            :root {
+                  --wine: #70283f;
+                  --wine2: #913f5a;
+                  --rose: #d77e91;
+                  --pink: #f8dfe3;
+                  --blush: #fff0f1;
+                  --cream: #fffaf5;
+                  --ink: #482b35;
+                  --gold: #d7ad6d;
+                  --muted: #987780;
+                  --paper: #fff
+            }
+
+            * {
+                  box-sizing: border-box
+            }
+
+            html {
+                  scroll-behavior: smooth
+            }
+
+            body {
+                  margin: 0;
+                  background: var(--cream);
+                  color: var(--ink);
+                  font-family: Georgia, 'Times New Roman', serif
+            }
+
+            button,
+            input,
+            textarea {
+                  font: inherit
+            }
+
+            button {
+                  cursor: pointer
+            }
+
+            a {
+                  color: inherit
+            }
+
+            .cover {
+                  min-height: 100svh;
+                  display: grid;
+                  place-items: center;
+                  padding: 34px 18px;
+                  text-align: center;
+                  position: relative;
+                  overflow: hidden;
+                  background: radial-gradient(circle at 15% 20%, #f9e8e5, transparent 28%), radial-gradient(circle at 85% 80%, #f2cbd3, transparent 30%), linear-gradient(135deg, #fff9f2, #f7e2e3)
+            }
+
+            .cover:before,
+            .cover:after {
+                  content: "♡";
+                  position: absolute;
+                  color: #d99aa7;
+                  font-size: clamp(110px, 24vw, 240px);
+                  opacity: .18;
+                  pointer-events: none
+            }
+
+            .cover:before {
+                  top: -20px;
+                  left: 4%;
+                  transform: rotate(-18deg)
+            }
+
+            .cover:after {
+                  bottom: -45px;
+                  right: 4%;
+                  transform: rotate(16deg)
+            }
+
+            .cover-inner {
+                  max-width: 760px;
+                  position: relative;
+                  z-index: 1;
+                  animation: rise 1s ease both
+            }
+
+            .eyebrow,
+            .section-tag {
+                  font: 600 10px Arial, sans-serif;
+                  letter-spacing: .24em;
+                  text-transform: uppercase;
+                  color: var(--wine2)
+            }
+
+            h1 {
+                  font-size: clamp(54px, 12vw, 112px);
+                  line-height: .92;
+                  margin: 22px 0;
+                  color: var(--wine);
+                  font-weight: normal
+            }
+
+            h1 span {
+                  display: block;
+                  font-style: italic;
+                  color: #bd657d;
+                  font-size: .65em;
+                  margin-top: 14px
+            }
+
+            .cover p {
+                  font-size: clamp(17px, 3vw, 21px);
+                  line-height: 1.8;
+                  max-width: 600px;
+                  margin: 26px auto
+            }
+
+            .tiny {
+                  font: 11px Arial, sans-serif;
+                  color: #926b75;
+                  margin-top: 20px
+            }
+
+            .pill {
+                  border: 0;
+                  border-radius: 999px;
+                  background: var(--wine);
+                  color: white;
+                  padding: 14px 24px;
+                  box-shadow: 0 8px 24px #70283f30;
+                  transition: .25s
+            }
+
+            .pill:hover {
+                  transform: translateY(-3px);
+                  background: #8a3652
+            }
+
+            .pill.light {
+                  background: white;
+                  color: var(--wine)
+            }
+
+            .pill.outline {
+                  background: transparent;
+                  border: 1px solid #d9a4b0;
+                  color: var(--wine);
+                  box-shadow: none
+            }
+
+            .topbar {
+                  position: sticky;
+                  top: 0;
+                  z-index: 20;
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  gap: 12px;
+                  padding: 12px clamp(14px, 4vw, 42px);
+                  background: #fffaf5eF;
+                  backdrop-filter: blur(12px);
+                  border-bottom: 1px solid #f1dfe1
+            }
+
+            .brand {
+                  font-style: italic;
+                  color: var(--wine);
+                  font-size: 19px
+            }
+
+            .nav {
+                  display: flex;
+                  gap: 18px;
+                  align-items: center;
+                  font: 11px Arial, sans-serif;
+                  color: #815965
+            }
+
+            .nav a {
+                  text-decoration: none
+            }
+
+            .nav a:hover {
+                  color: var(--wine)
+            }
+
+            .audio-btn {
+                  border: 1px solid #e5c5cd;
+                  border-radius: 99px;
+                  padding: 9px 13px;
+                  background: #fff;
+                  color: var(--wine);
+                  font: 11px Arial, sans-serif;
+                  white-space: nowrap
+            }
+
+            main {
+                  display: none
+            }
+
+            main.show {
+                  display: block
+            }
+
+            .section {
+                  padding: 76px 20px;
+                  max-width: 1120px;
+                  margin: auto;
+                  scroll-margin-top: 70px
+            }
+
+            .section-tag {
+                  text-align: center;
+                  color: #b16b7c
+            }
+
+            h2 {
+                  font-size: clamp(32px, 6vw, 54px);
+                  font-weight: normal;
+                  text-align: center;
+                  color: var(--wine);
+                  margin: 12px 0 18px
+            }
+
+            .intro {
+                  max-width: 720px;
+                  text-align: center;
+                  margin: 0 auto;
+                  font-size: 18px;
+                  line-height: 1.85
+            }
+
+            .divider {
+                  width: 72px;
+                  height: 1px;
+                  background: var(--gold);
+                  margin: 25px auto
+            }
+
+            .gallery {
+                  display: grid;
+                  grid-template-columns: repeat(3, minmax(0, 1fr));
+                  gap: 18px;
+                  margin-top: 38px;
+                  align-items: start
+            }
+
+            .photo-card {
+                  margin: 0;
+                  background: white;
+                  padding: 10px 10px 15px;
+                  box-shadow: 0 12px 32px #5c283015;
+                  border-radius: 8px;
+                  transform: rotate(-.7deg);
+                  transition: transform .35s, box-shadow .35s
+            }
+
+            .photo-card:nth-child(3n+2) {
+                  transform: rotate(1deg);
+                  margin-top: 28px
+            }
+
+            .photo-card:hover {
+                  transform: translateY(-5px) rotate(0);
+                  box-shadow: 0 18px 40px #5c28302a
+            }
+
+            .photo-card img {
+                  width: 100%;
+                  height: clamp(210px, 29vw, 340px);
+                  object-fit: cover;
+                  border-radius: 4px;
+                  display: block
+            }
+
+            .photo-card figcaption,
+            .video-card figcaption {
+                  text-align: center;
+                  font-style: italic;
+                  margin-top: 11px;
+                  color: #805260;
+                  font-size: 14px
+            }
+
+            .video-grid {
+                  display: grid;
+                  grid-template-columns: repeat(3, minmax(0, 1fr));
+                  gap: 18px;
+                  margin-top: 36px
+            }
+
+            .video-card {
+                  margin: 0;
+                  background: #fff;
+                  padding: 10px;
+                  border: 1px solid #f0dce0;
+                  border-radius: 15px;
+                  box-shadow: 0 10px 28px #70283f0b
+            }
+
+            .video-card video {
+                  width: 100%;
+                  max-height: 420px;
+                  aspect-ratio: 9/16;
+                  object-fit: contain;
+                  background: #24141a;
+                  border-radius: 9px;
+                  display: block
+            }
+
+            .letter-wrap {
+                  max-width: 850px;
+                  margin: 35px auto 0;
+                  background: linear-gradient(145deg, #fff, #fff5f5);
+                  border: 1px solid #f0d5d9;
+                  border-radius: 26px;
+                  padding: clamp(24px, 5vw, 52px);
+                  box-shadow: 0 16px 45px #70283f0d;
+                  position: relative
+            }
+
+            .letter-wrap:before {
+                  content: '♡';
+                  position: absolute;
+                  right: 25px;
+                  top: 10px;
+                  color: #e9c4cc;
+                  font-size: 45px
+            }
+
+            .letter p {
+                  font-size: clamp(16px, 2vw, 18px);
+                  line-height: 1.95;
+                  margin: 0 0 15px
+            }
+
+            .letter .sign {
+                  font-style: italic;
+                  color: var(--wine);
+                  font-size: 22px;
+                  margin-top: 25px
+            }
+
+            .edit-row {
+                  display: flex;
+                  justify-content: center;
+                  margin-top: 18px
+            }
+
+            .cards {
+                  display: grid;
+                  grid-template-columns: repeat(3, minmax(0, 1fr));
+                  gap: 14px;
+                  margin-top: 36px
+            }
+
+            .memory {
+                  background: #fff;
+                  border: 1px solid #edcbd3;
+                  border-radius: 16px;
+                  padding: 19px;
+                  text-align: left;
+                  min-height: 145px;
+                  box-shadow: 0 8px 22px #70283f08;
+                  transition: .25s;
+                  position: relative;
+                  overflow: hidden;
+                  color: var(--ink)
+            }
+
+            .memory:hover {
+                  transform: translateY(-4px);
+                  box-shadow: 0 12px 25px #70283f15
+            }
+
+            .memory:focus-visible,
+            .pill:focus-visible,
+            .audio-btn:focus-visible {
+                  outline: 3px solid #c47b8c;
+                  outline-offset: 4px
+            }
+
+            .card-top {
+                  display: flex;
+                  align-items: center;
+                  justify-content: space-between;
+                  gap: 8px
+            }
+
+            .num {
+                  font: 10px Arial, sans-serif;
+                  letter-spacing: .15em;
+                  color: #bd7184
+            }
+
+            .card-emoji {
+                  font-size: 25px;
+                  transition: transform .3s
+            }
+
+            .memory:hover .card-emoji {
+                  transform: rotate(-14deg) scale(1.15)
+            }
+
+            .memory h3 {
+                  font-size: 20px;
+                  font-weight: normal;
+                  color: var(--wine);
+                  margin: 10px 0
+            }
+
+            .hint {
+                  font: 11px Arial, sans-serif;
+                  color: #a17b83
+            }
+
+            .memory-body {
+                  display: grid;
+                  grid-template-rows: 0fr;
+                  opacity: 0;
+                  transition: grid-template-rows .4s ease, opacity .3s ease
+            }
+
+            .memory-body>div {
+                  overflow: hidden
+            }
+
+            .memory.open .memory-body {
+                  grid-template-rows: 1fr;
+                  opacity: 1
+            }
+
+            .memory.open {
+                  background: linear-gradient(145deg, #fff, #fff1f3);
+                  border-color: #d99aa7
+            }
+
+            .memory.open .card-emoji {
+                  transform: rotate(12deg) scale(1.15)
+            }
+
+            .memory p {
+                  font-size: 15px;
+                  line-height: 1.75;
+                  margin: 12px 0 2px
+            }
+
+            .surprise-panel {
+                  max-width: 850px;
+                  margin: 35px auto 0;
+                  padding: clamp(24px, 5vw, 48px);
+                  border-radius: 28px;
+                  background: linear-gradient(145deg, #70283f, #9b4d63);
+                  color: #fff;
+                  text-align: center;
+                  box-shadow: 0 18px 44px #70283f25
+            }
+
+            .surprise-panel h2 {
+                  color: #fff
+            }
+
+            .surprise-panel p {
+                  font-size: 18px;
+                  line-height: 1.85;
+                  max-width: 650px;
+                  margin: 0 auto 22px
+            }
+
+            .gift {
+                  font-size: 62px;
+                  display: inline-block;
+                  filter: drop-shadow(0 8px 12px #35121c45);
+                  animation: bob 2s ease-in-out infinite
+            }
+
+            .hidden-wish {
+                  display: none;
+                  margin: 22px auto 0 !important;
+                  padding: 20px;
+                  border: 1px solid #ffffff55;
+                  border-radius: 18px;
+                  background: #ffffff12;
+                  font-style: italic
+            }
+
+            .hidden-wish.show {
+                  display: block;
+                  animation: rise .5s ease both
+            }
+
+            .editor {
+                  display: none;
+                  max-width: 780px;
+                  margin: 25px auto 0;
+                  padding: 22px;
+                  background: #fff;
+                  border: 1px solid #edcbd3;
+                  border-radius: 18px
+            }
+
+            .editor.show {
+                  display: block
+            }
+
+            .editor label {
+                  display: block;
+                  font: 12px Arial, sans-serif;
+                  color: #805260;
+                  margin: 12px 0 6px
+            }
+
+            .editor input,
+            .editor textarea {
+                  width: 100%;
+                  border: 1px solid #e8cbd2;
+                  border-radius: 10px;
+                  padding: 12px;
+                  background: #fffaf9;
+                  color: var(--ink)
+            }
+
+            .editor textarea {
+                  min-height: 90px;
+                  resize: vertical
+            }
+
+            .editor-actions {
+                  display: flex;
+                  gap: 10px;
+                  flex-wrap: wrap;
+                  margin-top: 14px
+            }
+
+            .editor small {
+                  color: var(--muted);
+                  line-height: 1.5
+            }
+
+            footer {
+                  text-align: center;
+                  padding: 32px 18px;
+                  font: 11px Arial, sans-serif;
+                  color: #997782
+            }
+
+            .heart {
+                  display: inline-block;
+                  animation: pulse 1.2s infinite
+            }
+
+            @keyframes pulse {
+                  50% {
+                        transform: scale(1.22)
+                  }
+            }
+
+            @keyframes rise {
+                  from {
+                        opacity: 0;
+                        transform: translateY(18px)
+                  }
+
+                  to {
+                        opacity: 1;
+                        transform: translateY(0)
+                  }
+            }
+
+            @keyframes pulse {
+                  50% {
+                        transform: scale(1.2)
+                  }
+            }
+
+            @keyframes bob {
+                  50% {
+                        transform: translateY(-8px) rotate(3deg)
+                  }
+            }
+
+            .float-heart {
+                  position: fixed;
+                  z-index: 99;
+                  pointer-events: none;
+                  font-size: 20px;
+                  animation: floatUp 1.5s ease-out forwards
+            }
+
+            @keyframes floatUp {
+                  0% {
+                        opacity: 0;
+                        transform: translateY(10px) scale(.5)
+                  }
+
+                  15% {
+                        opacity: 1
+                  }
+
+                  100% {
+                        opacity: 0;
+                        transform: translateY(-115px) scale(1.5) rotate(18deg)
+                  }
+            }
+
+            .confetti {
+                  position: fixed;
+                  z-index: 100;
+                  top: -14px;
+                  pointer-events: none;
+                  animation: confettiFall 2.8s ease-in forwards
+            }
+
+            @keyframes confettiFall {
+                  to {
+                        transform: translate3d(var(--drift), 105vh, 0) rotate(760deg);
+                        opacity: .85
+                  }
+            }
+
+            @media(max-width:800px) {
+                  .nav {
+                        gap: 10px
+                  }
+
+                  .nav a {
+                        display: none
+                  }
+
+                  .gallery {
+                        grid-template-columns: repeat(2, minmax(0, 1fr))
+                  }
+
+                  .video-grid {
+                        grid-template-columns: repeat(2, minmax(0, 1fr))
+                  }
+
+                  .cards {
+                        grid-template-columns: repeat(2, minmax(0, 1fr))
+                  }
+            }
+
+            @media(max-width:520px) {
+                  .topbar {
+                        padding: 11px 13px
+                  }
+
+                  .brand {
+                        font-size: 17px
+                  }
+
+                  .section {
+                        padding: 58px 16px
+                  }
+
+                  .gallery,
+                  .video-grid,
+                  .cards {
+                        grid-template-columns: 1fr
+                  }
+
+                  .photo-card:nth-child(3n+2) {
+                        margin-top: 0
+                  }
+
+                  .photo-card img {
+                        height: auto;
+                        max-height: 520px;
+                        object-fit: contain;
+                        background: #f8ecee
+                  }
+
+                  .video-card video {
+                        max-height: 560px
+                  }
+
+                  .intro {
+                        font-size: 16px
+                  }
+
+                  .letter-wrap {
+                        border-radius: 19px
+                  }
+
+                  .memory {
+                        min-height: 120px
+                  }
+            }
+
+            @media(prefers-reduced-motion:reduce) {
+
+                  *,
+                  *::before,
+                  *::after {
+                        animation-duration: .01ms !important;
+                        animation-iteration-count: 1 !important;
+                        scroll-behavior: auto !important;
+                        transition-duration: .01ms !important
+                  }
+            }
+      </style>
 </head>
+
 <body>
-<div class="cover" id="cover"><div class="cover-inner"><div class="eyebrow">A little corner of the internet, made with love</div><h1>Himani <span>turns nineteen!</span></h1><p>For my favourite bachuu, my school-life highlight, and my forever sister. 💗</p><button class="pill" id="openBtn">Open your birthday surprise ♡</button><div class="tiny">P.S. This little website comes with 19 reasons to feel loved.</div></div></div>
-<main id="main">
-<header class="topbar"><div class="brand">Himani, always ♡</div><nav class="nav"><a href="#memories">Memories</a><a href="#videos">Videos</a><a href="#letter">A letter</a><a href="#reasons">19 reasons</a></nav><button class="audio-btn" id="musicBtn" aria-pressed="false">♫ Play music</button></header>
-<section class="section" id="memories"><div class="section-tag">Chapter one · us</div><h2>Some memories never get old.</h2><p class="intro">From school bus conversations to random teacher challenges, from being little introverts to figuring out life — some people make an entire chapter unforgettable. You did that for me.</p><div class="divider"></div><div class="gallery">
-      <figure class="photo-card"><img src="assets/photos/memory-01.jpeg" alt="A personal memory" loading="lazy"><figcaption>One of our little moments ♡</figcaption></figure>
-      <figure class="photo-card"><img src="assets/photos/memory-02.jpeg" alt="A personal memory" loading="lazy"><figcaption>One of our little moments ♡</figcaption></figure>
-      <figure class="photo-card"><img src="assets/photos/memory-03.jpeg" alt="A personal memory" loading="lazy"><figcaption>One of our little moments ♡</figcaption></figure>
-      <figure class="photo-card"><img src="assets/photos/memory-04.jpeg" alt="A personal memory" loading="lazy"><figcaption>One of our little moments ♡</figcaption></figure>
-      <figure class="photo-card"><img src="assets/photos/memory-05.webp" alt="A personal memory" loading="lazy"><figcaption>One of our little moments ♡</figcaption></figure>
-      <figure class="photo-card"><img src="assets/photos/memory-06.webp" alt="A personal memory" loading="lazy"><figcaption>One of our little moments ♡</figcaption></figure>
-      <figure class="photo-card"><img src="assets/photos/memory-07.webp" alt="A personal memory" loading="lazy"><figcaption>One of our little moments ♡</figcaption></figure>
-      <figure class="photo-card"><img src="assets/photos/memory-08.webp" alt="A personal memory" loading="lazy"><figcaption>One of our little moments ♡</figcaption></figure>
-      <figure class="photo-card"><img src="assets/photos/memory-09.jpg" alt="A personal memory" loading="lazy"><figcaption>One of our little moments ♡</figcaption></figure>
-      <figure class="photo-card"><img src="assets/photos/memory-10.jpg" alt="A personal memory" loading="lazy"><figcaption>One of our little moments ♡</figcaption></figure>
-      <figure class="photo-card"><img src="assets/photos/memory-11.jpg" alt="A personal memory" loading="lazy"><figcaption>One of our little moments ♡</figcaption></figure>
-      <figure class="photo-card"><img src="assets/photos/memory-12.jpg" alt="A personal memory" loading="lazy"><figcaption>One of our little moments ♡</figcaption></figure>
-      <figure class="photo-card"><img src="assets/photos/memory-13.jpg" alt="A personal memory" loading="lazy"><figcaption>One of our little moments ♡</figcaption></figure>
-      <figure class="photo-card"><img src="assets/photos/memory-14.jpg" alt="A personal memory" loading="lazy"><figcaption>One of our little moments ♡</figcaption></figure>
-      <figure class="photo-card"><img src="assets/photos/memory-15.jpg" alt="A personal memory" loading="lazy"><figcaption>One of our little moments ♡</figcaption></figure>
-      <figure class="photo-card"><img src="assets/photos/memory-16.jpg" alt="A personal memory" loading="lazy"><figcaption>One of our little moments ♡</figcaption></figure>
-      <figure class="photo-card"><img src="assets/photos/memory-17.jpg" alt="A personal memory" loading="lazy"><figcaption>One of our little moments ♡</figcaption></figure>
-      <figure class="photo-card"><img src="assets/photos/memory-18.jpg" alt="A personal memory" loading="lazy"><figcaption>One of our little moments ♡</figcaption></figure>
-      <figure class="photo-card"><img src="assets/photos/memory-19.jpg" alt="A personal memory" loading="lazy"><figcaption>One of our little moments ♡</figcaption></figure>
-      <figure class="photo-card"><img src="assets/photos/memory-20.jpg" alt="A personal memory" loading="lazy"><figcaption>One of our little moments ♡</figcaption></figure>
-      <figure class="photo-card"><img src="assets/photos/memory-21.jpg" alt="A personal memory" loading="lazy"><figcaption>One of our little moments ♡</figcaption></figure>
-      <figure class="photo-card"><img src="assets/photos/memory-22.jpg" alt="A personal memory" loading="lazy"><figcaption>One of our little moments ♡</figcaption></figure>
-      <figure class="photo-card"><img src="assets/photos/memory-23.jpg" alt="A personal memory" loading="lazy"><figcaption>One of our little moments ♡</figcaption></figure>
-</div></section>
-<section class="section" id="videos"><div class="section-tag">Little moments in motion</div><h2>Press play, relive us.</h2><p class="intro">Some memories deserve more than one replay. Here are a few little moments to keep close. 💗</p><div class="video-grid">
-      <figure class="video-card"><video controls playsinline preload="metadata" src="assets/videos/memory-video-01.mp4"></video><figcaption>A little memory to replay ♡</figcaption></figure>
-      <figure class="video-card"><video controls playsinline preload="metadata" src="assets/videos/memory-video-02.mp4"></video><figcaption>A little memory to replay ♡</figcaption></figure>
-      <figure class="video-card"><video controls playsinline preload="metadata" src="assets/videos/memory-video-03.mp4"></video><figcaption>A little memory to replay ♡</figcaption></figure>
-</div></section>
-<section class="section" id="letter"><div class="section-tag">A letter for you</div><h2>Happiest birthday, meri ladooo.</h2><div class="letter-wrap"><div class="letter"><p id="greeting">Happiest BirthDay Meri Ladooo Himani <span class="heart">❤️</span></p><p id="note1">Love you alotttttttt meri jaaaaannnn. May this 19th birthday be as special as you are!!!!</p><p id="note2">I love talking to you and feeling your presence alott. I miss you. And I don't think I say it enough, but having you in my life is one of the sweetest things that happened to me.</p><p id="note3">When you left Rudrapur, I missed you more than I knew how to explain. School didn't feel the same. I missed our bus rides, our endless conversations, roaming around together, and all those tiny moments that became some of my biggest memories.</p><p id="note4">Life is taking us in different directions now, and adult life can be a lot sometimes. But distance doesn't change your place in my life. You are my family, my sister, and my cutie pattootieee — permanently.</p><p id="note5">I hope nineteen brings you kindness, confidence, laughter, good people, and the courage to keep becoming the person you want to be. You deserve lovely things, Himani. Always remember that I am rooting for you.</p><p class="sign" id="signature">I love youuuuuu. I miss you. Always your sister,<br>Kashvi <span class="heart">♡</span></p></div><div class="edit-row"><button class="pill outline" id="editBtn">✎ Personalise this letter</button></div><div class="editor" id="editor"><small>Edit the birthday note before sharing. Your changes are saved in this browser on this device.</small><label for="editGreeting">Opening line</label><input id="editGreeting" value="Happiest BirthDay Meri Ladooo Himani ❤️"><label for="editMessage">Personal message</label><textarea id="editMessage">Love you alotttttttt meri jaaaaannnn. May this 19th birthday be as special as you are!!!!</textarea><label for="editSign">Sign-off</label><input id="editSign" value="Always your sister, Kashvi ♡"><div class="editor-actions"><button class="pill" id="saveEdit">Save changes</button><button class="pill outline" id="resetEdit">Reset letter</button></div></div></div></section>
-<section class="section" id="reasons"><div class="section-tag">The birthday collection</div><h2>19 little reasons why you’re my person.</h2><p class="intro">Tap each card. Some are soft, some are silly, and some are very, very us.</p><div class="cards" id="cards"></div></section>
-<section class="section"><div class="surprise-panel"><div class="gift" aria-hidden="true">🎁</div><div class="section-tag" style="color:#f5cbd4;margin-top:12px">One last birthday surprise</div><h2>Distance? Not a chance.</h2><p>Here's to more calls, more messages, more “areyy esa nahi h”, more random updates, and a lifetime of being sisters by choice. You have no options. 😌❤️</p><button class="pill light" id="surpriseBtn">Open your final surprise ✨</button><p class="hidden-wish" id="surprise">May you always feel loved, supported, and proud of yourself. Happiest 19th, meri Himani. I LOVE YOUUU! ❤️</p></div></section>
-<footer>Made with an unreasonable amount of love · 10 December 2026</footer>
-</main>
-<script>
-const memories=[
-{title:"The bus rides",emoji:"🚌",body:"I used to love it alott when we both travelled together through bus for school and talked about all the random things happening around us. I still remember that conversation about how you wanted your husband to be. When you left Rudrapur, I missed you so much that even roaming around school felt different. I used to miss your presence every day. ❤️"},
-{title:"My favourite bachuu",emoji:"🧸",body:"I miss your vibe alott — that sweet kiddish bachuu, your sweet behaviour and that sweet attitude. Ahhh damnnn, I love it alott. 🧸"},
-{title:"Our teacher challenge",emoji:"😂",body:"Remember when we used to roam around school and talk to all the teachers together, like it was some kind of challenge? I miss those days. 😂"},
-{title:"Look at you now!",emoji:"🌷",body:"I remember how innocent and introverted you used to be. And then, as we spent more time together, I watched your confidence grow so much — even more than mine! I’m genuinely proud of you."},
-{title:"That hug",emoji:"🫂",body:"I miss your hugs alott. Some things are just impossible to replace. 🫂"},
-{title:"The sweetest part",emoji:"💗",body:"The sweetest part of my whole school life will always be you. I literally loved spending time with you, and I miss those days so much."},
-{title:"Your iconic words",emoji:"🎤",body:"Your voice! I still remember it so well — especially the way you say “areyy” and “esa nahi h” in between. I can almost hear it. 😭"},
-{title:"Dabang mummy",emoji:"😎",body:"And obviously… your dabang mummy deserves a special mention. 😂❤️"},
-{title:"Not just a friend",emoji:"🏡",body:"You are my family. Simple. No explanations needed."},
-{title:"Daily dose of Himani",emoji:"💌",body:"Being connected, talking daily and seeing your messages — I love all of it. Your messages genuinely make my day."},
-{title:"You matter",emoji:"✨",body:"You matter to me alott. More than this little website can ever explain."},
-{title:"Cutie patootie",emoji:"🎀",body:"You are my cutie pattootieeeee. This is an official title. No appeals allowed. 💗"},
-{title:"Message collector",emoji:"📨",body:"I love reading your messages alott. Even the random little updates are special to me."},
-{title:"I’m rooting for you",emoji:"🌻",body:"I feel sad when I see you struggling with adult life. I wish things felt lighter for you. Please remember you have someone who is always rooting for you."},
-{title:"The legendary request",emoji:"🍲",body:"MAAACHIII BNAA DEEEE. 😭😂 Some memories don't need context."},
-{title:"Sister, officially",emoji:"🤝",body:"I am your sister. You have no optionssss. This bond is permanent. 🤝"},
-{title:"Hardworking human",emoji:"🌟",body:"You are so hardworking and dedicated. I hope you give yourself credit for how much you keep trying."},
-{title:"You make me proud",emoji:"🥹",body:"You make me proud every day. I hope this new year brings you reasons to feel proud of yourself too."},
-{title:"The whole point",emoji:"❤️",body:"I love youuuuuu. I miss you. And no matter how far life takes us, you’ll always have your place with me. ❤️"}
-];
-function floatHeart(x,y){const el=document.createElement('span');el.className='float-heart';el.textContent=['♡','💗','💕','✨'][Math.floor(Math.random()*4)];el.style.left=(x-10)+'px';el.style.top=(y-8)+'px';document.body.appendChild(el);setTimeout(()=>el.remove(),1600)}
-function celebrate(){const symbols=['💗','✨','♡','🌸'];for(let i=0;i<34;i++){const bit=document.createElement('i');bit.className='confetti';bit.textContent=symbols[i%symbols.length];bit.style.left=Math.random()*100+'vw';bit.style.setProperty('--drift',(Math.random()*180-90)+'px');bit.style.animationDelay=(Math.random()*.45)+'s';bit.style.fontSize=(12+Math.random()*14)+'px';document.body.appendChild(bit);setTimeout(()=>bit.remove(),3400)}}
-// A small original, gentle synthesized birthday melody. Audio starts only after the visitor taps Play.
-let audioCtx=null,musicTimer=null,musicOn=false,step=0;
-const melody=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,1046.5,880,783.99,659.25,587.33];
-function playNote(freq,when,duration,volume,type='sine'){const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type=type;osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(volume,when+.04);gain.gain.exponentialRampToValueAtTime(.0001,when+duration);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(when);osc.stop(when+duration+.03)}
-function musicTick(){if(!musicOn||!audioCtx)return;const now=audioCtx.currentTime;const f=melody[step%melody.length];playNote(f,now,.48,.045);if(step%4===0)playNote(f/2,now,.8,.018,'triangle');step++}
-function startMusic(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioCtx=audioCtx||new AC();audioCtx.resume();musicOn=true;musicTick();musicTimer=setInterval(musicTick,520);document.getElementById('musicBtn').textContent='♫ Pause music';document.getElementById('musicBtn').setAttribute('aria-pressed','true')}
-function stopMusic(){musicOn=false;if(musicTimer)clearInterval(musicTimer);if(audioCtx)audioCtx.suspend();document.getElementById('musicBtn').textContent='♫ Play music';document.getElementById('musicBtn').setAttribute('aria-pressed','false')}
-document.getElementById('musicBtn').addEventListener('click',()=>musicOn?stopMusic():startMusic());
-document.getElementById('openBtn').addEventListener('click',()=>{document.getElementById('cover').style.display='none';document.getElementById('main').classList.add('show');celebrate();window.scrollTo({top:0,behavior:'smooth'});startMusic()});
-const cards=document.getElementById('cards');memories.forEach((m,i)=>{const card=document.createElement('button');card.type='button';card.className='memory';card.setAttribute('aria-expanded','false');const top=document.createElement('div');top.className='card-top';const number=document.createElement('div');number.className='num';number.textContent='NO. '+String(i+1).padStart(2,'0')+' / 19';const emoji=document.createElement('span');emoji.className='card-emoji';emoji.textContent=m.emoji;top.append(number,emoji);const title=document.createElement('h3');title.textContent=m.title;const hint=document.createElement('div');hint.className='hint';hint.textContent='Tap to open ♡';const body=document.createElement('div');body.className='memory-body';const inner=document.createElement('div');const p=document.createElement('p');p.textContent=m.body;inner.append(p);body.append(inner);card.append(top,title,hint,body);card.addEventListener('click',()=>{const open=!card.classList.contains('open');card.classList.toggle('open',open);card.setAttribute('aria-expanded',String(open));const r=card.getBoundingClientRect();floatHeart(r.left+r.width/2,r.top+20)});cards.append(card)});
-document.getElementById('surpriseBtn').addEventListener('click',()=>{document.getElementById('surprise').classList.add('show');document.getElementById('surpriseBtn').textContent='Wish delivered! ❤️';celebrate()});
-const editor=document.getElementById('editor');document.getElementById('editBtn').addEventListener('click',()=>{editor.classList.toggle('show');if(editor.classList.contains('show')){document.getElementById('editGreeting').value=document.getElementById('greeting').textContent.trim();document.getElementById('editMessage').value=document.getElementById('note1').textContent.trim();document.getElementById('editSign').value=document.getElementById('signature').innerText.replace(/\n/g,' ').trim()}});
-document.getElementById('saveEdit').addEventListener('click',()=>{const g=document.getElementById('editGreeting').value,m=document.getElementById('editMessage').value,s=document.getElementById('editSign').value;document.getElementById('greeting').textContent=g;document.getElementById('note1').textContent=m;document.getElementById('signature').textContent=s;try{localStorage.setItem('himaniBirthdayEdits',JSON.stringify({g,m,s}))}catch(e){}editor.classList.remove('show');floatHeart(innerWidth/2,innerHeight/2)});
-document.getElementById('resetEdit').addEventListener('click',()=>{try{localStorage.removeItem('himaniBirthdayEdits')}catch(e){}location.reload()});
-try{const saved=JSON.parse(localStorage.getItem('himaniBirthdayEdits')||'null');if(saved){document.getElementById('greeting').textContent=saved.g;document.getElementById('note1').textContent=saved.m;document.getElementById('signature').textContent=saved.s}}catch(e){}
-document.addEventListener('click',e=>{if(e.target.closest('.pill'))floatHeart(e.clientX,e.clientY)});
-// Keep only one video playing at a time.
-document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(other=>{if(other!==v)other.pause()})));
-</script>
-</body></html>
+      <div class="cover" id="cover">
+            <div class="cover-inner">
+                  <div class="eyebrow">A little corner of the internet, made with love</div>
+                  <h1>Himani <span>turns nineteen!</span></h1>
+                  <p>For my favourite bachuu, my school-life highlight, and my forever sister. 💗</p><button
+                        class="pill" id="openBtn">Open your birthday surprise ♡</button>
+                  <div class="tiny">P.S. This little website comes with 19 reasons to feel loved.</div>
+            </div>
+      </div>
+      <main id="main">
+            <header class="topbar">
+                  <div class="brand">Himani, always ♡</div>
+                  <nav class="nav"><a href="#memories">Memories</a><a href="#videos">Videos</a><a href="#letter">A
+                              letter</a><a href="#reasons">19 reasons</a></nav><button class="audio-btn" id="musicBtn"
+                        aria-pressed="false">♫ Play music</button>
+            </header>
+            <section class="section" id="memories">
+                  <div class="section-tag">Chapter one · us</div>
+                  <h2>Some memories never get old.</h2>
+                  <p class="intro">From school bus conversations to random teacher challenges, from being little
+                        introverts to figuring out life — some people make an entire chapter unforgettable. You did that
+                        for me.</p>
+                  <div class="divider"></div>
+                  <div class="gallery">
+                        <figure class="photo-card"><img src="assets/photos/memory-01.jpeg" alt="A personal memory"
+                                    loading="lazy">
+                              <figcaption>One of our little moments ♡</figcaption>
+                        </figure>
+                        <figure class="photo-card"><img src="assets/photos/memory-02.jpeg" alt="A personal memory"
+                                    loading="lazy">
+                              <figcaption>One of our little moments ♡</figcaption>
+                        </figure>
+                        <figure class="photo-card"><img src="assets/photos/memory-03.jpeg" alt="A personal memory"
+                                    loading="lazy">
+                              <figcaption>One of our little moments ♡</figcaption>
+                        </figure>
+                        <figure class="photo-card"><img src="assets/photos/memory-04.jpeg" alt="A personal memory"
+                                    loading="lazy">
+                              <figcaption>One of our little moments ♡</figcaption>
+                        </figure>
+                        <figure class="photo-card"><img src="assets/photos/memory-05.webp" alt="A personal memory"
+                                    loading="lazy">
+                              <figcaption>One of our little moments ♡</figcaption>
+                        </figure>
+                        <figure class="photo-card"><img src="assets/photos/memory-06.webp" alt="A personal memory"
+                                    loading="lazy">
+                              <figcaption>One of our little moments ♡</figcaption>
+                        </figure>
+                        <figure class="photo-card"><img src="assets/photos/memory-07.webp" alt="A personal memory"
+                                    loading="lazy">
+                              <figcaption>One of our little moments ♡</figcaption>
+                        </figure>
+                        <figure class="photo-card"><img src="assets/photos/memory-08.webp" alt="A personal memory"
+                                    loading="lazy">
+                              <figcaption>One of our little moments ♡</figcaption>
+                        </figure>
+                  </div>
+            </section>
+            <section class="section" id="letter">
+                  <div class="section-tag">A letter for you</div>
+                  <h2>Happiest birthday, meri ladooo.</h2>
+                  <div class="letter-wrap">
+                        <div class="letter">
+                              <p id="greeting">Happiest BirthDay Meri Ladooo Himani <span class="heart">❤️</span></p>
+                              <p id="note1">Love you alotttttttt meri jaaaaannnn. May this 19th birthday be as special
+                                    as you are!!!!</p>
+                              <p id="note2">I love talking to you and feeling your presence alott. I miss you. And I
+                                    don't think I say it enough, but having you in my life is one of the sweetest things
+                                    that happened to me.</p>
+                              <p id="note3">When you left Rudrapur, I missed you more than I knew how to explain. School
+                                    didn't feel the same. I missed our bus rides, our endless conversations, roaming
+                                    around together, and all those tiny moments that became some of my biggest memories.
+                              </p>
+                              <p id="note4">Life is taking us in different directions now, and adult life can be a lot
+                                    sometimes. But distance doesn't change your place in my life. You are my family, my
+                                    sister, and my cutie pattootieee — permanently.</p>
+                              <p id="note5">I hope nineteen brings you kindness, confidence, laughter, good people, and
+                                    the courage to keep becoming the person you want to be. You deserve lovely things,
+                                    Himani. Always remember that I am rooting for you.</p>
+                              <p class="sign" id="signature">I love youuuuuu. I miss you. Always your sister,<br>Kashvi
+                                    <span class="heart">♡</span></p>
+                        </div>
+                        <div class="edit-row"><button class="pill outline" id="editBtn">✎ Personalise this
+                                    letter</button></div>
+                        <div class="editor" id="editor"><small>Edit the birthday note before sharing. Your changes are
+                                    saved in this browser on this device.</small><label for="editGreeting">Opening
+                                    line</label><input id="editGreeting"
+                                    value="Happiest BirthDay Meri Ladooo Himani ❤️"><label for="editMessage">Personal
+                                    message</label><textarea
+                                    id="editMessage">Love you alotttttttt meri jaaaaannnn. May this 19th birthday be as special as you are!!!!</textarea><label
+                                    for="editSign">Sign-off</label><input id="editSign"
+                                    value="Always your sister, Kashvi ♡">
+                              <div class="editor-actions"><button class="pill" id="saveEdit">Save
+                                          changes</button><button class="pill outline" id="resetEdit">Reset
+                                          letter</button></div>
+                        </div>
+                  </div>
+            </section>
+            <section class="section" id="reasons">
+                  <div class="section-tag">The birthday collection</div>
+                  <h2>19 little reasons why you’re my person.</h2>
+                  <p class="intro">Tap each card. Some are soft, some are silly, and some are very, very us.</p>
+                  <div class="cards" id="cards"></div>
+            </section>
+            <section class="section">
+                  <div class="surprise-panel">
+                        <div class="gift" aria-hidden="true">🎁</div>
+                        <div class="section-tag" style="color:#f5cbd4;margin-top:12px">One last birthday surprise</div>
+                        <h2>Distance? Not a chance.</h2>
+                        <p>Here's to more calls, more messages, more “areyy esa nahi h”, more random updates, and a
+                              lifetime of being sisters by choice. You have no options. 😌❤️</p><button
+                              class="pill light" id="surpriseBtn">Open your final surprise ✨</button>
+                        <p class="hidden-wish" id="surprise">May you always feel loved, supported, and proud of
+                              yourself. Happiest 19th, meri Himani. I LOVE YOUUU! ❤️</p>
+                  </div>
+            </section>
+            <footer>Made with an unreasonable amount of love · 10 December 2026</footer>
+      </main>
+      <script>
+            const memories = [
+                  { title: "The bus rides", emoji: "🚌", body: "I used to love it alott when we both travelled together through bus for school and talked about all the random things happening around us. I still remember that conversation about how you wanted your husband to be. When you left Rudrapur, I missed you so much that even roaming around school felt different. I used to miss your presence every day. ❤️" },
+                  { title: "My favourite bachuu", emoji: "🧸", body: "I miss your vibe alott — that sweet kiddish bachuu, your sweet behaviour and that sweet attitude. Ahhh damnnn, I love it alott. 🧸" },
+                  { title: "Our teacher challenge", emoji: "😂", body: "Remember when we used to roam around school and talk to all the teachers together, like it was some kind of challenge? I miss those days. 😂" },
+                  { title: "Look at you now!", emoji: "🌷", body: "I remember how innocent and introverted you used to be. And then, as we spent more time together, I watched your confidence grow so much — even more than mine! I’m genuinely proud of you." },
+                  { title: "That hug", emoji: "🫂", body: "I miss your hugs alott. Some things are just impossible to replace. 🫂" },
+                  { title: "The sweetest part", emoji: "💗", body: "The sweetest part of my whole school life will always be you. I literally loved spending time with you, and I miss those days so much." },
+                  { title: "Your iconic words", emoji: "🎤", body: "Your voice! I still remember it so well — especially the way you say “areyy” and “esa nahi h” in between. I can almost hear it. 😭" },
+                  { title: "Dabang mummy", emoji: "😎", body: "And obviously… your dabang mummy deserves a special mention. 😂❤️" },
+                  { title: "Not just a friend", emoji: "🏡", body: "You are my family. Simple. No explanations needed." },
+                  { title: "Daily dose of Himani", emoji: "💌", body: "Being connected, talking daily and seeing your messages — I love all of it. Your messages genuinely make my day." },
+                  { title: "You matter", emoji: "✨", body: "You matter to me alott. More than this little website can ever explain." },
+                  { title: "Cutie patootie", emoji: "🎀", body: "You are my cutie pattootieeeee. This is an official title. No appeals allowed. 💗" },
+                  { title: "Message collector", emoji: "📨", body: "I love reading your messages alott. Even the random little updates are special to me." },
+                  { title: "I’m rooting for you", emoji: "🌻", body: "I feel sad when I see you struggling with adult life. I wish things felt lighter for you. Please remember you have someone who is always rooting for you." },
+                  { title: "The legendary request", emoji: "🍲", body: "MAAACHIII BNAA DEEEE. 😭😂 Some memories don't need context." },
+                  { title: "Sister, officially", emoji: "🤝", body: "I am your sister. You have no optionssss. This bond is permanent. 🤝" },
+                  { title: "Hardworking human", emoji: "🌟", body: "You are so hardworking and dedicated. I hope you give yourself credit for how much you keep trying." },
+                  { title: "You make me proud", emoji: "🥹", body: "You make me proud every day. I hope this new year brings you reasons to feel proud of yourself too." },
+                  { title: "The whole point", emoji: "❤️", body: "I love youuuuuu. I miss you. And no matter how far life takes us, you’ll always have your place with me. ❤️" }
+            ];
+            function floatHeart(x, y) { const el = document.createElement('span'); el.className = 'float-heart'; el.textContent = ['♡', '💗', '💕', '✨'][Math.floor(Math.random() * 4)]; el.style.left = (x - 10) + 'px'; el.style.top = (y - 8) + 'px'; document.body.appendChild(el); setTimeout(() => el.remove(), 1600) }
+            function celebrate() { const symbols = ['💗', '✨', '♡', '🌸']; for (let i = 0; i < 34; i++) { const bit = document.createElement('i'); bit.className = 'confetti'; bit.textContent = symbols[i % symbols.length]; bit.style.left = Math.random() * 100 + 'vw'; bit.style.setProperty('--drift', (Math.random() * 180 - 90) + 'px'); bit.style.animationDelay = (Math.random() * .45) + 's'; bit.style.fontSize = (12 + Math.random() * 14) + 'px'; document.body.appendChild(bit); setTimeout(() => bit.remove(), 3400) } }
+            // A small original, gentle synthesized birthday melody. Audio starts only after the visitor taps Play.
+            let audioCtx = null, musicTimer = null, musicOn = false, step = 0;
+            const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880, 698.46, 523.25, 659.25, 783.99, 1046.5, 880, 783.99, 659.25, 587.33];
+            function playNote(freq, when, duration, volume, type = 'sine') { const osc = audioCtx.createOscillator(), gain = audioCtx.createGain(); osc.type = type; osc.frequency.value = freq; gain.gain.setValueAtTime(.0001, when); gain.gain.exponentialRampToValueAtTime(volume, when + .04); gain.gain.exponentialRampToValueAtTime(.0001, when + duration); osc.connect(gain); gain.connect(audioCtx.destination); osc.start(when); osc.stop(when + duration + .03) }
+            function musicTick() { if (!musicOn || !audioCtx) return; const now = audioCtx.currentTime; const f = melody[step % melody.length]; playNote(f, now, .48, .045); if (step % 4 === 0) playNote(f / 2, now, .8, .018, 'triangle'); step++ }
+            function startMusic() { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; audioCtx = audioCtx || new AC(); audioCtx.resume(); musicOn = true; musicTick(); musicTimer = setInterval(musicTick, 520); document.getElementById('musicBtn').textContent = '♫ Pause music'; document.getElementById('musicBtn').setAttribute('aria-pressed', 'true') }
+            function stopMusic() { musicOn = false; if (musicTimer) clearInterval(musicTimer); if (audioCtx) audioCtx.suspend(); document.getElementById('musicBtn').textContent = '♫ Play music'; document.getElementById('musicBtn').setAttribute('aria-pressed', 'false') }
+            document.getElementById('musicBtn').addEventListener('click', () => musicOn ? stopMusic() : startMusic());
+            document.getElementById('openBtn').addEventListener('click', () => { document.getElementById('cover').style.display = 'none'; document.getElementById('main').classList.add('show'); celebrate(); window.scrollTo({ top: 0, behavior: 'smooth' }); startMusic() });
+            const cards = document.getElementById('cards'); memories.forEach((m, i) => { const card = document.createElement('button'); card.type = 'button'; card.className = 'memory'; card.setAttribute('aria-expanded', 'false'); const top = document.createElement('div'); top.className = 'card-top'; const number = document.createElement('div'); number.className = 'num'; number.textContent = 'NO. ' + String(i + 1).padStart(2, '0') + ' / 19'; const emoji = document.createElement('span'); emoji.className = 'card-emoji'; emoji.textContent = m.emoji; top.append(number, emoji); const title = document.createElement('h3'); title.textContent = m.title; const hint = document.createElement('div'); hint.className = 'hint'; hint.textContent = 'Tap to open ♡'; const body = document.createElement('div'); body.className = 'memory-body'; const inner = document.createElement('div'); const p = document.createElement('p'); p.textContent = m.body; inner.append(p); body.append(inner); card.append(top, title, hint, body); card.addEventListener('click', () => { const open = !card.classList.contains('open'); card.classList.toggle('open', open); card.setAttribute('aria-expanded', String(open)); const r = card.getBoundingClientRect(); floatHeart(r.left + r.width / 2, r.top + 20) }); cards.append(card) });
+            document.getElementById('surpriseBtn').addEventListener('click', () => { document.getElementById('surprise').classList.add('show'); document.getElementById('surpriseBtn').textContent = 'Wish delivered! ❤️'; celebrate() });
+            const editor = document.getElementById('editor'); document.getElementById('editBtn').addEventListener('click', () => { editor.classList.toggle('show'); if (editor.classList.contains('show')) { document.getElementById('editGreeting').value = document.getElementById('greeting').textContent.trim(); document.getElementById('editMessage').value = document.getElementById('note1').textContent.trim(); document.getElementById('editSign').value = document.getElementById('signature').innerText.replace(/\n/g, ' ').trim() } });
+            document.getElementById('saveEdit').addEventListener('click', () => { const g = document.getElementById('editGreeting').value, m = document.getElementById('editMessage').value, s = document.getElementById('editSign').value; document.getElementById('greeting').textContent = g; document.getElementById('note1').textContent = m; document.getElementById('signature').textContent = s; try { localStorage.setItem('himaniBirthdayEdits', JSON.stringify({ g, m, s })) } catch (e) { } editor.classList.remove('show'); floatHeart(innerWidth / 2, innerHeight / 2) });
+            document.getElementById('resetEdit').addEventListener('click', () => { try { localStorage.removeItem('himaniBirthdayEdits') } catch (e) { } location.reload() });
+            try { const saved = JSON.parse(localStorage.getItem('himaniBirthdayEdits') || 'null'); if (saved) { document.getElementById('greeting').textContent = saved.g; document.getElementById('note1').textContent = saved.m; document.getElementById('signature').textContent = saved.s } } catch (e) { }
+            document.addEventListener('click', e => { if (e.target.closest('.pill')) floatHeart(e.clientX, e.clientY) });
+            // Keep only one video playing at a time.
+            document.querySelectorAll('video').forEach(v => v.addEventListener('play', () => document.querySelectorAll('video').forEach(other => { if (other !== v) other.pause() })));
+      </script>
+</body>
+
+</html>
